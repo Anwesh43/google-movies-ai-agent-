@@ -74,7 +74,8 @@ class MoviesService:
             qpParams = {
                 "api_key": self.apiKey,
                 "engine": "google_play_product",
-                "product_id": productId 
+                "product_id": productId,
+                "store": "movies" 
             }
             response = self.client.getCall("search", qpParams=qpParams)
             result = {}
@@ -82,6 +83,7 @@ class MoviesService:
             for key in keys:
                 if key in response:
                     result[key] = response[key]
+            #print("Result", result)
             return result 
         except Exception as e:
             return self._handleError(e)
