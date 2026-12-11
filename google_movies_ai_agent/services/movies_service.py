@@ -68,3 +68,20 @@ class MoviesService:
             return self._getResultsForCategory(response=response)
         except Exception as e:
             return self._handleError(e)
+
+    def getMovieDetails(self, productId : str):
+        try:
+            qpParams = {
+                "api_key": self.apiKey,
+                "engine": "google_play_product",
+                "product_id": productId 
+            }
+            response = self.client.getCall("search", qpParams=qpParams)
+            result = {}
+            keys = ["product_info", "rating", "ratings"]
+            for key in keys:
+                if key in response:
+                    result[key] = response[key]
+            return result 
+        except Exception as e:
+            return self._handleError(e)

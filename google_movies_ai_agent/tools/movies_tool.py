@@ -9,3 +9,7 @@ def searchMoviesByName(query : str):
 def searchMoviesByCategoryId(categoryId : str):
     print(f"Calling searchMoviesByCategoryId tool for {categoryId}")
     return ms.searchMoviesByCategoryId(categoryId=categoryId)
+
+def getMovieDetails(productId : str):
+    print(f"Calling getMovieDetails tool {productId}")
+    return ms.getMovieDetails(productId=productId)
