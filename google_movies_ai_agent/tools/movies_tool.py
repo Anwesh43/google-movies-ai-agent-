@@ -18,10 +18,20 @@ def getGoogleMovieCategoryIds():
     print(f"Calling getGoogleMovieCategoryIds tool")
     return ms.getGoogleMovieCategoryIds()
 
+def writeHTML(htmlStr : str, fileName : str):
+    print(f"Calling writeHTML tool {fileName}")
+    with open(fileName, "w") as f:
+        f.write(htmlStr)
+    return {
+        "status": "success",
+        "message": f"Written html to {fileName}"
+    }
+
 def getTools():
     tools = []
     tools.append(searchMoviesByCategoryId)
     tools.append(searchMoviesByName)
     tools.append(getMovieDetails)
     tools.append(getGoogleMovieCategoryIds)
+    tools.append(writeHTML)
     return tools 
