@@ -17,3 +17,11 @@ def getMovieDetails(productId : str):
 def getGoogleMovieCategoryIds():
     print(f"Calling getGoogleMovieCategoryIds tool")
     return ms.getGoogleMovieCategoryIds()
+
+def getTools():
+    tools = []
+    tools.append(searchMoviesByCategoryId)
+    tools.append(searchMoviesByName)
+    tools.append(getMovieDetails)
+    tools.append(getGoogleMovieCategoryIds)
+    return tools 
