@@ -19,11 +19,30 @@ class MoviesService:
 
     def _getResults(self, response : Dict):
         results = []
+        keys = ["product_id", "title", "price"]
         if "organic_results" in response:
             organicResults = response["organic_results"]
-            results = [organicResult["items"] for organicResult in organicResults if "title" in organicResult and  organicResult["title"] == "Movies"]
+            movieResults = [organicResult["items"] for organicResult in organicResults if "title" in organicResult and  organicResult["title"] == "Movies"]
+            for movieResult in movieResults[0]:
+                obj = {}
+                for key in keys:
+                    if key in movieResult:
+                        obj[key] = movieResult[key]
+                results.append(obj)
         return results 
 
+    def _getResultsForCategory(self, response : Dict):
+        results = []
+        keys = ["product_id", "title", "price"]
+        if "top_charts" in response:
+            for data in response["top_charts"]:
+                obj = {}
+                for key in keys:
+                    if key in data:
+                        obj[key] = data[key]
+                results.append(obj)
+        return results
+    
     def searchMoviesByName(self, query : str):
         try:
             qpParams = {
@@ -41,9 +60,11 @@ class MoviesService:
             qpParams = {
                 "movies_category": categoryId, 
                 "engine": "google_play_movies",
+                "hl": "en",
+                "gl": "us",
                 "api_key": self.apiKey
             }
             response = self.client.getCall("search", qpParams=qpParams)
-            return self._getResults(response=response)
+            return self._getResultsForCategory(response=response)
         except Exception as e:
             return self._handleError(e)
