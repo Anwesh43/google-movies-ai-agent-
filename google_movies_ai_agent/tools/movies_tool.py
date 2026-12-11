@@ -13,3 +13,7 @@ def searchMoviesByCategoryId(categoryId : str):
 def getMovieDetails(productId : str):
     print(f"Calling getMovieDetails tool {productId}")
     return ms.getMovieDetails(productId=productId)
+
+def getGoogleMovieCategoryIds():
+    print(f"Calling getGoogleMovieCategoryIds tool")
+    return ms.getGoogleMovieCategoryIds()

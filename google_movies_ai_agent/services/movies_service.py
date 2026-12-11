@@ -2,6 +2,7 @@ from services.base_http_client import BaseHTTPClient
 import os 
 from dotenv import load_dotenv 
 from typing import Dict 
+import json 
 
 load_dotenv()
 
@@ -85,5 +86,28 @@ class MoviesService:
                     result[key] = response[key]
             #print("Result", result)
             return result 
+        except Exception as e:
+            return self._handleError(e)
+
+    def getGoogleMovieCategoryIds(self):
+        resultMap = []
+        try:
+            with open("google-play-movies-categories.json", "r") as f:
+                dataStr = f.read()
+                data = json.loads(dataStr)
+                for k, v in data.items():
+                    obj = {}
+                    if "category" in v:
+                        obj = {
+                            "id": k, 
+                            "category": v["category"]
+                        }
+                    elif "section" in v:
+                        obj = {
+                            "id": k,
+                            "category": v["section"]
+                        }
+                    resultMap.append(obj)
+            return resultMap 
         except Exception as e:
             return self._handleError(e)
